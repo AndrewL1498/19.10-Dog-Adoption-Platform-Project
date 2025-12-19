@@ -1,25 +1,27 @@
-<h1>Home</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Home</title>
 
-<div>
-<button className="View Dogs" onClick="window.location.href='/dogs'">Views Dogs For Adoption</button>
-</div>
+  <!-- Import the CSS file -->
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
 
-<div>
-<button className="Sign up user" onClick="window.location.href='/signup'">Sign Up</button>
-</div>
+  <div class="container">
+    <h1>Home</h1>
 
-<div>
-<button className="Login User" onClick="window.location.href='/login'">Login</button>
-</div>
+    <div class="button-group">
+      <button class="btn primary" onclick="window.location.href='/signup'">
+        Sign Up
+      </button>
 
-<div>
-<button className="My Dogs" onClick="window.location.href='/dogs/myDogs'">My Dogs</button>
-</div>
+      <button class="btn secondary" onclick="window.location.href='/login'">
+        Login
+      </button>
+    </div>
+  </div>
 
-<div>
-<button className="Adopted Dogs" onClick="window.location.href='/dogs/dogsIHaveAdopted'">Dogs I Adopted</button>
-</div>
-
-<div>
-
-</div>
+</body>
+</html>

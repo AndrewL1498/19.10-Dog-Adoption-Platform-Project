@@ -15,12 +15,30 @@ const corsOptions = {
   methods: ["GET", "POST", "PUT", "DELETE"],
   credentials: true
 };
-
 app.use(cors(corsOptions)); // Enable CORS for all routes
+
+// Middleware
 app.use(express.json()); //middleware to parse incoming JSON requests
 app.use(express.urlencoded({ extended: true })); // url encoded parses incoming form submissions. extended: true allows for nested objects
 app.use(cookieParser()); //middleware to parse cookies from incoming requests
 app.use(express.static('public')); // Serve static files from the "public" directory
+
+// Middleware to attach logged-in user to req and res.locals
+// app.use(async (req, res, next) => {
+//   const token = req.cookies.token;
+//   if (token) {
+//     try {
+//       const payload = jwt.verify(token, process.env.JWT_SECRET);
+//       req.user = await User.findById(payload.id); // full user object
+//     } catch (err) {
+//       req.user = null;
+//     }
+//   } else {
+//     req.user = null;
+//   }
+//   res.locals.user = req.user; // now every EJS template can access "user"
+//   next();
+// });
 
 // Optional: for EJS rendering
 app.set('view engine', 'ejs'); //Tells Express: when you call res.render("something"), look for an .ejs file and process it through the EJS template engine. says to use the ejs as the view engine

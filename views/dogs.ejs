@@ -1,26 +1,34 @@
-<h1>Dog List</h1>
+<%- include("partials/navbar") %>
+<link rel="stylesheet" href="/css/dogs.css">
 
-<button onClick="window.location.href='/dogs/newdog'">Add a New Dog</button>
+<div class="container">
+  <h1>Dog List</h1>
 
-<% 
-// Filter dogs that haven't been adopted
-const availableDogs = dogs.filter(dog => !dog.adoptedBy && dog.status !== 'Removed');
-%>
+  <button class="btn primary" onClick="window.location.href='/dogs/newdog'">Add a New Dog</button>
 
-<% if (availableDogs.length === 0) { %>
-  <p>No dogs available yet.</p>
-<% } else { %>
-<ul>
-  <% availableDogs.forEach(dog => { %>
-    <li style="margin-bottom: 20px;">
-      <strong>Name:</strong> <%= dog.name %> <br>
-      <strong>Description:</strong> <%= dog.description %>
-      <strong>Owner:</strong> <%= dog.owner ? dog.owner.username : "Unknown" %>
-      <button onClick="window.location.href='/dogs/<%= dog._id %>/adoptDogForm'">Adopt This Dog</button>
-      <form action="/dogs/<%= dog._id %>/remove" method="post" style="display:inline;">
-        <button type="submit">Remove Dog</button>
-      </form>
-    </li>
-  <% }) %>
-</ul>
-<% } %>
+  <% 
+  const availableDogs = dogs.filter(dog => !dog.adoptedBy && dog.status !== 'Removed');
+  %>
+
+  <% if (availableDogs.length === 0) { %>
+    <p class="no-dogs">No dogs available yet.</p>
+  <% } else { %>
+    <ul class="dog-list">
+      <% availableDogs.forEach(dog => { %>
+        <li class="dog-card">
+          <div class="dog-info">
+            <strong>Name:</strong> <%= dog.name %> <br>
+            <strong>Description:</strong> <%= dog.description %> <br>
+            <strong>Owner:</strong> <%= dog.owner ? dog.owner.username : "Unknown" %>
+          </div>
+          <div class="dog-actions">
+            <button class="btn primary" onClick="window.location.href='/dogs/<%= dog._id %>/adoptDogForm'">Adopt This Dog</button>
+            <form action="/dogs/<%= dog._id %>/remove" method="post">
+              <button class="btn secondary" type="submit">Remove Dog</button>
+            </form>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</div>

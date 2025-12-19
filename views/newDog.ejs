@@ -1,13 +1,20 @@
-<h1>Add New Dog</h1>
-<form action="/dogs/newdog" method="POST">
-  <div>
-    <label for="name">Name:</label>
-    <input type="text" id="name" name="name" required>
-  </div>
+<%- include("partials/navbar") %>
+<link rel="stylesheet" href="/css/newDog.css">
 
-  <div>
-    <label for="description">Description:</label>
-    <input type="text" id="description" name="description" required>
-  </div>
+<div class="container">
+  <h1>Add New Dog</h1>
 
-  <button type="submit">Add Dog</button>
+  <form action="/dogs/newdog" method="POST" class="auth-form">
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" required></textarea>
+    </div>
+
+    <button type="submit" class="btn primary">Add Dog</button>
+  </form>
+</div>

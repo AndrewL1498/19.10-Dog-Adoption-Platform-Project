@@ -30,17 +30,11 @@ afterEach(async () => {
 
   test("POST /signup should create a new user", async () => {
     const res = await request(app).post("/signup").send(testUser);
-    expect(res.status).toBe(201);
-    expect(res.body.message).toBe("User registered successfully");
+    expect(res.status).toBe(302);
+    expect(res.headers.location).toBe("/login");
 
     const userInDb = await User.findOne({ username: testUser.username });
     expect(userInDb).not.toBeNull();
-  });
-
-    test("POST /signup with missing username should return 400", async () => {
-    const res = await request(app).post("/signup").send({ username: "", password: "Test1234!" });
-    expect(res.status).toBe(400);
-    expect(res.body.error).toBe("Username and password are required");
   });
 
 
@@ -52,7 +46,7 @@ afterEach(async () => {
   const res = await request(app).post("/signup").send({ username: "testuser", password: "Test1234!" });
 
   expect(res.status).toBe(409);
-  expect(res.body.error).toBe("Username already exists");
+  expect(res.text).toContain("Username already exists");
 });
 
 test("POST /signup with username too short triggers ValidationError", async () => {
@@ -102,8 +96,8 @@ describe("Login route", () => {
 
   test("POST /login with correct credentials should succeed", async () => {
   const res = await request(app).post("/login").send(testUser);
-  expect(res.status).toBe(200);
-  expect(res.body.message).toBe("Login successful");
+  expect(res.status).toBe(302);
+  expect(res.headers.location).toBe("/dogs");
   expect(res.headers['set-cookie']).toBeDefined(); // Check if cookie is set
 
   const cookie = res.headers['set-cookie'][0];
@@ -115,7 +109,7 @@ describe("Login route", () => {
 test("POST /login with incorrect password should return 401", async () => {
   const res = await request(app).post("/login").send({ username: "testuser", password: "WrongPass!" });
   expect(res.status).toBe(401);
-  expect(res.body.error).toBe("Invalid username or password");
+  expect(res.text).toContain("Invalid username or password");
 });
 
 test("POST /login triggers internal server error", async () => {

@@ -1,0 +1,164 @@
+/* Base + reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #111827, #020617);
+  color: #e5e7eb;
+  padding: 0;
+  margin: 0;
+}
+
+/* Container for page content */
+.container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: rgba(17,24,39,0.95);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+/* Headings */
+h1 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+}
+
+/* Forms */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+label {
+  font-size: 0.9rem;
+  color: #c7d2fe;
+}
+
+/* Inputs */
+input {
+  padding: 0.7rem 0.8rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #1e3a8a;
+  background: #020617;
+  color: #e5e7eb;
+  outline: none;
+  transition: border 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+textarea {
+  padding: 0.7rem 0.8rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #1e3a8a;
+  background: #020617;
+  color: #e5e7eb;
+  outline: none;
+  transition: border 0.15s ease, box-shadow 0.15s ease;
+  min-height: 100px; /* taller box */
+  resize: vertical; /* user can resize vertically */
+}
+
+textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+
+/* Buttons */
+.btn {
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #fff;
+  box-shadow: 0 6px 15px rgba(37,99,235,0.4);
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(37,99,235,0.6);
+}
+
+.btn.secondary {
+  background: #1f2937;
+  color: #f87171;
+  box-shadow: 0 4px 12px rgba(248,113,113,0.4);
+}
+
+.btn.secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(248,113,113,0.6);
+}
+
+/* Dog list */
+.dog-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.dog-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #111827;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.dog-info {
+  max-width: 60%;
+  color: #e5e7eb;
+}
+
+.dog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Make both buttons the same width */
+.dog-actions .btn {
+  width: 150px;
+  text-align: center;
+}
+
+/* No dogs message */
+.no-dogs {
+  text-align: center;
+  margin-top: 2rem;
+  color: #c7d2fe;
+  font-size: 1.1rem;
+}

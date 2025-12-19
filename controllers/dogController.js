@@ -33,6 +33,7 @@ const dogController = {
             next(error);
         }
     },
+    
 
     getAdopt: async (req, res, next) => {
         try{
@@ -81,43 +82,83 @@ const dogController = {
         }
     },
 
-    adoptedDogs: async (req, res, next) => {
-        try {
-            const userId = req.user._id;
-            const adoptedDogs = await Dog.find({ adoptedBy: userId }).populate("owner"); //queries my dog collection and finds all dogs where adoptedBy equals the currently logged in user. .populate tells mongoose for every owner field to look up the document in the users collection with that id and replace the ObjectId with that full user document in memory, which is assigned to our variable (adoptedDogs)
-            res.render("dogsIHaveAdopted", { dogs: adoptedDogs }); // render the adoptedDogs ejs and pass an object to it where the key is dogs and the value is adoptedDogs
-        } catch (error) {
-            console.error("Error fetching adopted dogs:", error );
-            next(error);
-        }
+adoptedDogs: async (req, res, next) => {
+  try {
+    const userId = req.user._id;
 
-    },
+    // Pagination parameters
+    const page = parseInt(req.query.page) || 1;
+    const limit = 10;
+    const skip = (page - 1) * limit;
+
+    // Total adopted dogs for the user
+    const totalDogs = await Dog.countDocuments({ adoptedBy: userId });
+
+    // Fetch only the dogs for the current page
+    const adoptedDogs = await Dog.find({ adoptedBy: userId })
+      .populate("owner", "username")
+      .skip(skip)
+      .limit(limit);
+
+    const totalPages = Math.ceil(totalDogs / limit);
+
+    res.render("dogsIHaveAdopted", { 
+      dogs: adoptedDogs, 
+      page, 
+      totalPages 
+    });
+
+  } catch (error) {
+    console.error("Error fetching adopted dogs:", error);
+    next(error);
+  }
+},
+
 
 allMyRegisteredDogs: async (req, res, next) => {
   try {
     const ownerId = req.user._id;
     let filter = { owner: ownerId };
 
+    // Filter based on path
     if (req.path.endsWith("/adopted")) {
-      filter.adoptedBy = { $ne: null }; // Only adopted dogs
-      filter.status = { $ne: "Removed" }; // Exclude removed dogs
+      filter.adoptedBy = { $ne: null };
+      filter.status = { $ne: "Removed" };
     } else if (req.path.endsWith("/available")) {
-      filter.adoptedBy = null; // Only available dogs
+      filter.adoptedBy = null;
       filter.status = { $ne: "Removed" };
     } else if (req.path.endsWith("/removed")) {
-      filter.status = "Removed"; // Only available dogs
+      filter.status = "Removed";
     }
 
-    // Populate the adoptedBy field to get the adopter's user document
-    const myDogs = await Dog.find(filter).populate("adoptedBy", "username"); 
-    // Only fetch the username from the adopter document
+    // Pagination parameters
+    const page = parseInt(req.query.page) || 1; // default page 1
+    const limit = 10; // dogs per page
+    const skip = (page - 1) * limit;
 
-    res.render("myRegisteredDogs", { dogs: myDogs });
+    // Total number of dogs for this filter
+    const totalDogs = await Dog.countDocuments(filter);
+
+    // Get dogs for current page
+    const myDogs = await Dog.find(filter)
+      .populate("adoptedBy", "username")
+      .skip(skip)
+      .limit(limit);
+
+    const totalPages = Math.ceil(totalDogs / limit);
+
+    res.render("myRegisteredDogs", { 
+      dogs: myDogs, 
+      page, 
+      totalPages 
+    });
+
   } catch (error) {
     console.error(error);
     next(error);
   }
 },
+
 
 removeDog: async (req, res, next) => {
   try {

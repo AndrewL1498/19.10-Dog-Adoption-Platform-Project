@@ -1,22 +1,46 @@
-<h1>Registered Dogs</h1>
+<%- include("partials/navbar") %>
 
-<button onclick="window.location.href='/dogs/myRegisteredDogs/adopted'">Adopted</button>
-<button onclick="window.location.href='/dogs/myRegisteredDogs/available'">Available</button>
-<button onclick="window.location.href='/dogs/myRegisteredDogs'">All</button>
-<button onclick="window.location.href='/dogs/myRegisteredDogs/removed'">Removed</button>
+<link rel="stylesheet" href="/css/myRegisteredDogs.css">
 
-<% if (dogs.length === 0) { %>
-  <p>No dogs found for this filter.</p>
-<% } else { %>
-  <ul>
-    <% dogs.forEach(dog => { %>
-      <li style="margin-bottom: 20px;">
-        <strong>Name:</strong> <%= dog.name %><br>
-        <strong>Status:</strong> <%= dog.status.charAt(0).toUpperCase() + dog.status.slice(1) %><br>
-        <strong>Adopted By:</strong> <%= dog.adoptedBy ? dog.adoptedBy.username : "-" %><br>
-        <strong>Thank You Message:</strong> <%= dog.thankYouMessage || "-" %>
-      </li>
-    <% }) %>
-  </ul>
+<div class="container">
+  <h1>Registered Dogs</h1>
+
+  <!-- Status Filter Buttons -->
+  <div class="button-group status-buttons">
+    <button class="btn primary" onclick="window.location.href='/dogs/myRegisteredDogs/adopted?page=1'">Adopted</button>
+    <button class="btn primary" onclick="window.location.href='/dogs/myRegisteredDogs/available?page=1'">Available</button>
+    <button class="btn primary" onclick="window.location.href='/dogs/myRegisteredDogs?page=1'">All</button>
+    <button class="btn primary" onclick="window.location.href='/dogs/myRegisteredDogs/removed?page=1'">Removed</button>
+  </div>
+
+  <% if (dogs.length === 0) { %>
+    <p class="no-dogs">No dogs found for this filter.</p>
+  <% } else { %>
+    <ul class="dog-list">
+      <% dogs.forEach(dog => { %>
+        <li class="dog-card">
+          <strong>Name:</strong> <%= dog.name %><br>
+          <strong>Status:</strong> <%= dog.status.charAt(0).toUpperCase() + dog.status.slice(1) %><br>
+          <strong>Adopted By:</strong> <%= dog.adoptedBy ? dog.adoptedBy.username : "-" %><br>
+          <strong>Thank You Message:</strong> <%= dog.thankYouMessage || "-" %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+<!-- Pagination Controls -->
+<% if (totalPages > 1) { %>
+  <div class="pagination">
+    <% if (page > 1) { %>
+      <a href="?page=<%= page - 1 %>" class="btn primary">Previous</a>
+    <% } %>
+
+    <span>Page <%= page %> of <%= totalPages %></span>
+
+    <% if (page < totalPages) { %>
+      <a href="?page=<%= page + 1 %>" class="btn primary">Next</a>
+    <% } %>
+  </div>
 <% } %>
 
+</div>

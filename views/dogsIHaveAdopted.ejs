@@ -1,18 +1,39 @@
-<h1>Dogs I Have Adopted</h1>
+<%- include("partials/navbar") %>
 
-<% if (dogs.length === 0) { %>
-  <p>You haven’t adopted any dogs yet.</p>
-<% } else { %>
-  <ul>
-    <% dogs.forEach(dog => { %>
-      <li style="margin-bottom: 20px;">
-        <strong>Name:</strong> <%= dog.name %> <br>
-        <strong>Description:</strong> <%= dog.description %> <br>
-        <strong>Original Owner:</strong> <%= dog.owner ? dog.owner.username : "Unknown" %> <br>
-        <% if (dog.thankYouMessage) { %>
-          <strong>Your Thank You Message:</strong> <%= dog.thankYouMessage %>
+<link rel="stylesheet" href="/css/dogsIHaveAdopted.css">
+
+<div class="container">
+  <h1>Dogs I Have Adopted</h1>
+
+  <% if (dogs.length === 0) { %>
+    <p class="no-dogs">You haven’t adopted any dogs yet.</p>
+  <% } else { %>
+    <ul class="dog-list">
+      <% dogs.forEach(dog => { %>
+        <li class="dog-card">
+          <strong>Name:</strong> <%= dog.name %> <br>
+          <strong>Description:</strong> <%= dog.description %> <br>
+          <strong>Original Owner:</strong> <%= dog.owner ? dog.owner.username : "Unknown" %> <br>
+          <% if (dog.thankYouMessage) { %>
+            <strong>Your Thank You Message:</strong> <%= dog.thankYouMessage %>
+          <% } %>
+        </li>
+      <% }) %>
+    </ul>
+
+    <!-- Pagination Controls -->
+    <% if (totalPages > 1) { %>
+      <div class="pagination">
+        <% if (page > 1) { %>
+          <a href="?page=<%= page - 1 %>" class="btn primary">Previous</a>
         <% } %>
-      </li>
-    <% }) %>
-  </ul>
-<% } %>
+
+        <span>Page <%= page %> of <%= totalPages %></span>
+
+        <% if (page < totalPages) { %>
+          <a href="?page=<%= page + 1 %>" class="btn primary">Next</a>
+        <% } %>
+      </div>
+    <% } %>
+  <% } %>
+</div>

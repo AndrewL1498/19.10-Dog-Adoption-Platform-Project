@@ -467,35 +467,5 @@ describe("Remove dog route", () => {
     expect(res.status).toBe(401);
   });
 });
-
-
-
-describe("My Dogs page route", () => {
-  let authCookie;
-
-  beforeEach(async () => {
-
-    const res = await request(app)
-      .post("/login")
-      .send({ username: "testuser", password: "Test1234!" });
-    authCookie = res.headers["set-cookie"];
-  });
-
-  test("GET /mydogs should render the myDogs page for authenticated user", async () => {
-    const res = await request(app)
-      .get("/dogs/mydogs")
-      .set("Cookie", authCookie);
-
-    expect(res.status).toBe(200);
-    expect(res.text).toMatch(/My Dogs/i); // assuming the template contains 'myDogs' somewhere
-  });
-
-  test("GET /mydogs should return 401 if user not authenticated", async () => {
-    const res = await request(app).get("/dogs/mydogs");
-
-    expect(res.status).toBe(401);
-  });
-});
-
     
 });

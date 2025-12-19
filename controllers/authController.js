@@ -19,18 +19,14 @@ const signup = {
     try {
       const { username, password } = req.body;
 
-       if (!username?.trim() || !password?.trim()) { //The ? checks if username and password are not null or undefined before calling trim()
-      return res.status(400).json({ error: "Username and password are required" });
-    }
-
       const existingUser = await User.findOne({ username });
       if (existingUser) {
-        return res.status(409).json({ error: "Username already exists" });
+        return res.status(409).render("signup", { error: "Username already exists", username });
       }
 
       const newUser = new User({ username, password });
       await newUser.save();
-      res.status(201).json({message: "User registered successfully"});
+      return res.redirect("/login");
      
     } catch (error) {
 
@@ -51,21 +47,24 @@ const login = {
     try {
       const { username, password } = req.body;
       const user = await User.findOne({ username });
-      const userPassword = user ? await user.isValidPassword(password) : false; // Check if user exists before calling isValidPassword. Otherwise if user returns null then checking for a valid password will result in a typer error
+      const userPassword = user ? await user.isValidPassword(password) : false;
 
       if (!user || !userPassword) {
-        return res.status(401).json({ error: "Invalid username or password" });
+        // Render login page with error on failure
+        return res.status(401).render("login", { error: "Invalid username or password" });
       }
 
+      // Login successful
       const token = generateToken(user);
       attachTokenToCookie(res, token);
 
-      res.status(200).json({ message: "Login successful" });
-
-   } catch (error) {
+      // Redirect instead of sending JSON
+      return res.redirect("/dogs"); // or wherever your post-login page is
+    } catch (error) {
       next(error);
-   }
+    }
   }
 };
+
 
 module.exports = { home, signup, login };

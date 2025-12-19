@@ -1,10 +1,15 @@
-<h1>Adopt <%= dog.name %></h1>
+<%- include("partials/navbar") %>
+<link rel="stylesheet" href="/css/adoptDogForm.css">
 
-<form action="/dogs/<%= dog._id %>/adopt" method="POST">
-  <div>
-    <h2 for="thankYouMessage">Message to Previous Owner:</h2>
-    <textarea id="thankYouMessage" name="thankYouMessage" rows="5" style="width:500px" placeholder="Write a kind note..." required></textarea>
-  </div>
+<div class="container">
+  <h1>Adopt <%= dog.name %></h1>
 
-  <button type="submit">Adopt Dog</button>
-</form>
+  <form action="/dogs/<%= dog._id %>/adopt" method="POST" class="auth-form">
+    <div class="form-group">
+      <label for="thankYouMessage">Message to Previous Owner:</label>
+      <textarea id="thankYouMessage" name="thankYouMessage" placeholder="Write a kind note..." required></textarea>
+    </div>
+
+    <button type="submit" class="btn primary">Adopt Dog</button>
+  </form>
+</div>
